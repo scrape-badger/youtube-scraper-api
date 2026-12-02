@@ -234,7 +234,7 @@ response.raise_for_status()
 print(json.dumps(response.json(), indent=2, ensure_ascii=False))
 ```
 
-[Node.js](examples/nodejs/video.mjs) · [cURL](examples/curl/video.sh) · [Output sample](output-samples/video.json) (47 KB)
+[Node.js](examples/nodejs/video.mjs) · [cURL](examples/curl/video.sh) · [Output sample](output-samples/video.json) (48 KB)
 
 ### Get a video transcript
 
@@ -324,7 +324,7 @@ response.raise_for_status()
 print(json.dumps(response.json(), indent=2, ensure_ascii=False))
 ```
 
-[Node.js](examples/nodejs/related.mjs) · [cURL](examples/curl/related.sh) · [Output sample](output-samples/related.json) (49 KB)
+[Node.js](examples/nodejs/related.mjs) · [cURL](examples/curl/related.sh) · [Output sample](output-samples/related.json) (51 KB)
 
 ### Get channel details
 
@@ -593,8 +593,8 @@ A real response from `GET /v1/youtube/search`, trimmed to the first items of eac
       "first_video_id": null
     }
   ],
-  "total_results": 3542717,
-  "estimated_results": 3542717,
+  "total_results": 3542265,
+  "estimated_results": 3542265,
   "chips": [
     {
       "title": "All",
@@ -606,7 +606,7 @@ A real response from `GET /v1/youtube/search`, trimmed to the first items of eac
   "showing_results_for": null,
   "refinements": [],
   "related_searches": [],
-  "continuation": "ErMDEgxsb2ZpIGhpcCBob3AaogNTQlNDQVJaU1JFRlVabTFpUnpsdFlWTkNiMkZZUVdkaFJ6bDNnZ0VMY2taYVNFOUliQzFNT0VHQ0FRdHVOakZWVEVWVk4wTlBNSUlCRFZKRWJqWXhWVXhGVlRkRFR6Q0NBUXQxVjNwVGNXUmpabEJhZDRJQkMxYzRjMEZvVDJwdGJHZGpnZ0VMZWxjMWQzQktX…"
+  "continuation": "ErMDEgxsb2ZpIGhpcCBob3AaogNTQlNDQVJaU1JFRlVabTFpUnpsdFlWTkNiMkZZUVdkaFJ6bDNnZ0VMY2taYVNFOUliQzFNT0VHQ0FRMVNSRzQyTVZWTVJWVTNRMDh3Z2dFTGJqWXhWVXhGVlRkRFR6Q0NBUXQ2VnpWM2NFcFpNWEpuVVlJQkN6VjVlRFpDVjJ4RlZtTlpnZ0VMYzNWdmJ6VmZh…"
   …
 ```
 
