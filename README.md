@@ -21,6 +21,7 @@ A YouTube scraper collects public data from YouTube, such as video titles, views
 ## Contents
 
 - [Quick start](#quick-start)
+- [Free CLI tool: YouTube videos to CSV](#free-cli-tool-youtube-videos-to-csv)
 - [Endpoints](#endpoints)
 - [Common parameters](#common-parameters)
 - [Examples by endpoint](#examples-by-endpoint)
@@ -105,6 +106,68 @@ console.log(JSON.stringify(await response.json(), null, 2));
 ```
 
 Every endpoint below has the same three versions in [`examples/`](examples/), and the real response it returned is in [`output-samples/`](output-samples/).
+
+## Free CLI tool: YouTube videos to CSV
+
+`scrape.py` saves a YouTube search or a channel's uploads as a spreadsheet: one row per video with its id, title, channel, views, publish date, duration and link. No YouTube Data API key and no quota.
+
+```bash
+git clone https://github.com/scrape-badger/youtube-scraper-api.git
+cd youtube-scraper-api
+pip install -r requirements.txt
+export SCRAPEBADGER_API_KEY="your_api_key"
+python scrape.py "python tutorial" --out videos.csv
+```
+
+More ways to run it:
+
+- `python scrape.py --channel @mkbhd --pages 3 --out mkbhd.csv`: a channel's latest uploads, 30 per page
+
+A real run, `python scrape.py "python tutorial" --out cli-videos.csv`, saved 20 rows ([full CSV](output-samples/cli-videos.csv)). The first 5:
+
+| title | channel | views_text | published | duration |
+|---|---|---|---|---|
+| Learn Python in Less than 10 Minutes for Begin… | Indently | 1,994,833 views | 5 years ago | 10:30 |
+| Python Full Course for free 🐍 | Bro Code | 13,813,923 views | 2 years ago | 12:00:00 |
+| Python Full Course for Beginners | Programming with Mosh | 49,755,524 views | 7 years ago | 6:14:07 |
+| Python Full Course for Beginners | Programming with Mosh | 8,314,757 views | 1 year ago | 2:02:21 |
+| Learn Python - Full Course for Beginners [Tuto… | freeCodeCamp.org | 49,664,954 views | 8 years ago | 4:26:52 |
+
+Each page is one request. One request costs 8 credits. Failed requests are not billed, and `--out file.json` saves JSON instead of CSV.
+
+<details>
+<summary>All options (<code>python scrape.py --help</code>)</summary>
+
+```text
+usage: scrape.py [-h] [--channel CHANNEL] [--pages PAGES]
+                 [--sort-by {relevance,date,views,rating}]
+                 [--upload-date {hour,today,week,month,year}] [--duration {short,medium,long}]
+                 [--gl GL] [--out OUT]
+                 [query]
+
+YouTube search results or a channel's videos to CSV or JSON.
+
+positional arguments:
+  query                 what to search for, e.g. "python tutorial"
+
+options:
+  -h, --help            show this help message and exit
+  --channel CHANNEL     list a channel's videos instead: @handle, channel URL or UC... id
+  --pages PAGES         pages to fetch (default 1)
+  --sort-by {relevance,date,views,rating}
+                        search order
+  --upload-date {hour,today,week,month,year}
+                        only videos uploaded in this period (search only)
+  --duration {short,medium,long}
+                        short (under 4 min), medium (4-20 min) or long (over 20 min); search only
+  --gl GL               content region, e.g. US, GB, DE
+  --out OUT             output file, .csv or .json
+
+Examples: python scrape.py "python tutorial" --out videos.csv | python scrape.py --channel @mkbhd
+--out mkbhd.csv
+```
+
+</details>
 
 ## Endpoints
 
