@@ -55,7 +55,9 @@ def parse_args() -> argparse.Namespace:
     )
     p.add_argument("--pages", type=int, default=1, help="pages to fetch (default 1)")
     p.add_argument(
-        "--sort-by", choices=["relevance", "date", "views", "rating"], help="search order"
+        "--sort-by",
+        choices=["relevance", "views"],
+        help="search order: relevance (default) or views (most viewed); use --upload-date for recent videos",
     )
     p.add_argument(
         "--upload-date",

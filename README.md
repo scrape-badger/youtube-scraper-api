@@ -139,8 +139,7 @@ Each page is one request. One request costs 8 credits. Failed requests are not b
 <summary>All options (<code>python scrape.py --help</code>)</summary>
 
 ```text
-usage: scrape.py [-h] [--channel CHANNEL] [--pages PAGES]
-                 [--sort-by {relevance,date,views,rating}]
+usage: scrape.py [-h] [--channel CHANNEL] [--pages PAGES] [--sort-by {relevance,views}]
                  [--upload-date {hour,today,week,month,year}] [--duration {short,medium,long}]
                  [--gl GL] [--out OUT]
                  [query]
@@ -154,8 +153,9 @@ options:
   -h, --help            show this help message and exit
   --channel CHANNEL     list a channel's videos instead: @handle, channel URL or UC... id
   --pages PAGES         pages to fetch (default 1)
-  --sort-by {relevance,date,views,rating}
-                        search order
+  --sort-by {relevance,views}
+                        search order: relevance (default) or views (most viewed); use --upload-
+                        date for recent videos
   --upload-date {hour,today,week,month,year}
                         only videos uploaded in this period (search only)
   --duration {short,medium,long}
@@ -387,7 +387,7 @@ response.raise_for_status()
 print(json.dumps(response.json(), indent=2, ensure_ascii=False))
 ```
 
-[Node.js](examples/nodejs/related.mjs) · [cURL](examples/curl/related.sh) · [Output sample](output-samples/related.json) (51 KB)
+[Node.js](examples/nodejs/related.mjs) · [cURL](examples/curl/related.sh) · [Output sample](output-samples/related.json) (36 KB)
 
 ### Get channel details
 
@@ -449,7 +449,7 @@ response.raise_for_status()
 print(json.dumps(response.json(), indent=2, ensure_ascii=False))
 ```
 
-[Node.js](examples/nodejs/channel-videos.mjs) · [cURL](examples/curl/channel-videos.sh) · [Output sample](output-samples/channel-videos.json) (51 KB)
+[Node.js](examples/nodejs/channel-videos.mjs) · [cURL](examples/curl/channel-videos.sh) · [Output sample](output-samples/channel-videos.json) (53 KB)
 
 ### Resolve a handle to a channel ID
 
@@ -509,7 +509,7 @@ response.raise_for_status()
 print(json.dumps(response.json(), indent=2, ensure_ascii=False))
 ```
 
-[Node.js](examples/nodejs/playlist.mjs) · [cURL](examples/curl/playlist.sh) · [Output sample](output-samples/playlist.json) (169 KB)
+[Node.js](examples/nodejs/playlist.mjs) · [cURL](examples/curl/playlist.sh) · [Output sample](output-samples/playlist.json) (171 KB)
 
 ### Get a Short
 
@@ -614,50 +614,52 @@ A real response from `GET /v1/youtube/search`, trimmed to the first items of eac
   "query": "lofi hip hop",
   "results": [
     {
-      "type": "playlist",
+      "type": "video",
       "position": 0,
-      "video_id": null,
-      "title": "Mix • Lofi hip hop",
-      "url": "https://www.youtube.com/playlist?list=RDATfmbG9maSBoaXAgaG9w",
+      "video_id": "rFZHOHl-L8A",
+      "title": "lofi hip hop radio 📚 beats to relax/study to",
+      "url": "https://www.youtube.com/watch?v=rFZHOHl-L8A",
       "thumbnails": [
         {
-          "url": "https://i.ytimg.com/vi/R8om0QifqII/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLBN0ePqpHQrvDXXKRJL_9Fgj53naQ",
-          "width": 480,
-          "height": 270
+          "url": "https://i.ytimg.com/vi/rFZHOHl-L8A/hq720.jpg?v=6ad62bed&sqp=-oaymwEcCOgCEMoBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDN3Yy-Dw3B9x_HYcTaGXq7gEVppA",
+          "width": 360,
+          "height": 202
         }
       ],
-      "thumbnail": "https://i.ytimg.com/vi/R8om0QifqII/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLBN0ePqpHQrvDXXKRJL_9Fgj53naQ",
+      "thumbnail": "https://i.ytimg.com/vi/rFZHOHl-L8A/hq720.jpg?v=6ad62bed&sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCdekX1ygqqUJynjbliA5ayfR7tlw",
       "duration": null,
       "length_seconds": null,
-      "view_count": null,
-      "view_count_text": null,
-      "short_view_count_text": null,
+      "view_count": 9820,
+      "view_count_text": "9,820 watching",
+      "short_view_count_text": "9.8K watching",
       "published_time_text": null,
       "published_at": null,
       "published_utc": null,
-      "description_snippet": null,
-      "badges": [],
+      "description_snippet": "Holiday season is approaching 2026 Christmas playlist available now: https://lnk.to/Christmas_lofi02 | Listen on Spotify, ...",
+      "badges": [
+        "LIVE"
+      ],
       "extensions": [],
       "is_live": null,
       "is_short": null,
       "is_members_only": null,
-      "channel_id": null,
-      "channel_name": "Академия глубокой релаксации, Kudasaibeats, RŮDE, and more",
-      "channel_url": null,
-      "channel_thumbnail": null,
-      "channel_is_verified": null,
+      "channel_id": "UCSJ4gkVC6NrvII8umztf0Ow",
+      "channel_name": "Lofi Girl",
+      "channel_url": "https://www.youtube.com/channel/UCSJ4gkVC6NrvII8umztf0Ow",
+      "channel_thumbnail": "https://yt3.ggpht.com/REcZL_LGu0DaDaC-G7VIbN0uE_5l-i_dw6ZvOETRnY3pRhUmfkOq6C1MLephPZkV4VSzQAhEi_4=s88-c-k-c0x00ffffff-no-rj",
+      "channel_is_verified": true,
       "subscriber_count_text": null,
       "number_of_subscribers": null,
       "video_count_text": null,
       "channel_username": null,
       "is_verified": null,
-      "playlist_id": "RDATfmbG9maSBoaXAgaG9w",
+      "playlist_id": null,
       "video_count": null,
       "first_video_id": null
     }
   ],
-  "total_results": 3542265,
-  "estimated_results": 3542265,
+  "total_results": 3547829,
+  "estimated_results": 3547829,
   "chips": [
     {
       "title": "All",
@@ -668,8 +670,6 @@ A real response from `GET /v1/youtube/search`, trimmed to the first items of eac
   "did_you_mean": null,
   "showing_results_for": null,
   "refinements": [],
-  "related_searches": [],
-  "continuation": "ErMDEgxsb2ZpIGhpcCBob3AaogNTQlNDQVJaU1JFRlVabTFpUnpsdFlWTkNiMkZZUVdkaFJ6bDNnZ0VMY2taYVNFOUliQzFNT0VHQ0FRMVNSRzQyTVZWTVJWVTNRMDh3Z2dFTGJqWXhWVXhGVlRkRFR6Q0NBUXQ2VnpWM2NFcFpNWEpuVVlJQkN6VjVlRFpDVjJ4RlZtTlpnZ0VMYzNWdmJ6VmZh…"
   …
 ```
 
